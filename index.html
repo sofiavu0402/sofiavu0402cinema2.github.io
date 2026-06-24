@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Cinema Frame UI</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:#141428;
+    font-family:Arial;
+    transition:0.5s;
+}
+
+body.dark{
+    background:#05050f;
+}
+
+/* TV */
+.tv{
+    width:600px;
+    height:360px;
+    background:#111;
+    border:10px solid #444;
+    border-radius:22px;
+    position:relative;
+    box-shadow:0 0 25px rgba(0,0,0,0.7);
+}
+
+/* screen */
+.screen{
+    position:absolute;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+/* start */
+.start{
+    padding:10px 18px;
+    background:#00d26a;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+/* ===== KHUNG MENU ===== */
+.frame{
+    background:rgba(255,255,255,0.06);
+    border:2px solid rgba(255,255,255,0.25);
+    border-radius:18px;
+    padding:18px;
+    text-align:center;
+    backdrop-filter: blur(6px);
+}
+
+/* option box */
+.opt{
+    margin-top:10px;
+    padding:10px;
+    border-radius:12px;
+    background:rgba(255,204,0,0.15);
+    border:1px solid #ffcc00;
+    cursor:pointer;
+}
+
+.opt:hover{
+    background:rgba(255,204,0,0.3);
+}
+
+/* back */
+.back{
+    position:absolute;
+    top:8px;
+    left:8px;
+    background:#00000088;
+    padding:6px 10px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="tv">
+
+    <!-- START -->
+    <div class="screen" id="startScreen">
+        <div style="text-align:center;">
+            <h3>🎬 Cinema TV</h3>
+            <div class="start" onclick="startMovie()">▶ BẮT ĐẦU PHIM</div>
+        </div>
+    </div>
+
+    <!-- MENU -->
+    <div class="screen" id="menuScreen" style="display:none;">
+        <div class="frame">
+            📺 Chọn 1 chương trình dưới đây
+
+            <div class="opt" onclick="show('chuot')">🐭 Chuột</div>
+            <div class="opt" onclick="show('meo')">🐱 Cat</div>
+            <div class="opt" onclick="show('pc')">💻 PC</div>
+            <div class="opt" onclick="show('sleep')">😴 Ngủ</div>
+        </div>
+    </div>
+
+    <!-- VIEW -->
+    <div class="screen" id="view" style="display:none;">
+        <div class="back" onclick="back()">⬅</div>
+        <img id="gif" style="width:100%;height:100%;object-fit:cover;">
+    </div>
+
+</div>
+
+<script>
+
+function startMovie(){
+    document.body.classList.add("dark");
+    document.getElementById("startScreen").style.display="none";
+    document.getElementById("menuScreen").style.display="flex";
+}
+
+function show(type){
+
+    const map = {
+        chuot:"https://i.pinimg.com/originals/12/af/05/12af055ae2e3384b204d192b4f835cca.gif",
+        meo:"https://i.pinimg.com/originals/88/14/9b/88149b0400750578f4d07d9bc3fb0fee.gif",
+        pc:"https://i.pinimg.com/originals/5a/16/67/5a1667f28d2de3604694756cd09c256d.gif",
+        sleep:"https://i.pinimg.com/originals/7a/88/08/7a88086fd97befdf12cd9969cb8cbdb9.gif"
+    };
+
+    document.getElementById("menuScreen").style.display="none";
+    document.getElementById("view").style.display="flex";
+    document.getElementById("gif").src = map[type];
+}
+
+function back(){
+    document.getElementById("view").style.display="none";
+    document.getElementById("menuScreen").style.display="flex";
+}
+
+</script>
+
+</body>
+</html>
